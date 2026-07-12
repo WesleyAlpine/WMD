@@ -4,32 +4,49 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>It's Lunch Time Cafe</title>
-<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="style.css">
 </head>
 
 <body>
 
 <header>
-    <h1>It's Lunch Time Cafe</h1>
-    <p>Fresh food for every school day!</p>
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+        <p class="eyebrow">Campus Favorites • Fresh Daily</p>
+        <h1>It's Lunch Time Cafe</h1>
+        <p>Fresh food for every school day — fast, flavorful, and made to keep you going.</p>
+        <a href="#menu" class="hero-btn">Explore Menu</a>
+    </div>
 </header>
 
 <nav>
-    <a href="#">Home</a>
-    <a href="#menu">Menu</a>
-    <a href="#order">Order Here</a>
-    <a href="#contact">Contact</a>
+    <button id="navToggle" class="nav-toggle" aria-expanded="false" aria-controls="navLinks">Menu</button>
+    <div id="navLinks" class="nav-links">
+        <a href="#">Home</a>
+        <a href="#menu">Menu</a>
+        <a href="#order">Order Here</a>
+        <a href="#contact">Contact</a>
+    </div>
 </nav>
 
 <main>
 
 <section id="hero">
-    <h2>Welcome to It's Lunch Time!</h2>
-    <p>
-        School days are better with great food!
-        From juicy burgers and loaded fries to milkshakes and sweet treats,
-        we have something for everyone.
-    </p>
+    <div class="hero-panel">
+        <div>
+            <p class="eyebrow">Why students love us</p>
+            <h2>Fresh bites, quick service, and comfort food you’ll crave.</h2>
+            <p>
+                School days are better with great food! From juicy burgers and loaded fries to milkshakes and sweet treats,
+                we have something for everyone.
+            </p>
+        </div>
+        <div class="hero-stats">
+            <div><strong>15+</strong><span>Menu Items</span></div>
+            <div><strong>5★</strong><span>Campus Favorite</span></div>
+            <div><strong>Fast</strong><span>Quick Pickup</span></div>
+        </div>
+    </div>
 </section>
 
 <section id="menu">
@@ -241,8 +258,6 @@ const cartItems = document.getElementById('cartItems');
 const cartTotal = document.querySelector('.cart-total');
 const menuSearch = document.getElementById('menuSearch');
 const menuCategory = document.getElementById('menuCategory');
-const orderPopup = document.getElementById('orderPopup');
-const closeOrderPopup = document.getElementById('closeOrderPopup');
 
 if (navToggle && navLinks) {
     navToggle.addEventListener('click', () => {
@@ -252,21 +267,25 @@ if (navToggle && navLinks) {
     });
 }
 
-if (closeOrderPopup && orderPopup) {
-    closeOrderPopup.addEventListener('click', () => {
-        orderPopup.classList.remove('show');
-    });
-}
-
 function showOrderPopup() {
-    if (orderPopup) {
-        orderPopup.classList.add('show');
+    const popup = document.getElementById('orderPopup');
+    if (popup) {
+        popup.classList.add('show');
         clearTimeout(showOrderPopup.timeout);
         showOrderPopup.timeout = setTimeout(() => {
-            orderPopup.classList.remove('show');
+            popup.classList.remove('show');
         }, 4000);
     }
 }
+
+document.addEventListener('DOMContentLoaded', () => {
+    const popup = document.getElementById('orderPopup');
+    const closeButton = document.getElementById('closeOrderPopup');
+
+    if (closeButton && popup) {
+        closeButton.addEventListener('click', () => popup.classList.remove('show'));
+    }
+});
 
 function formatPrice(value) {
     return `P${value.toFixed(2).replace('.00', '')}`;
